@@ -21,13 +21,14 @@ public sealed class AsanaOpenApiClientUtil : IAsanaOpenApiClientUtil
 
     public AsanaOpenApiClientUtil(IAsanaOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<AsanaOpenApiClient>(async token =>
+        _client = new AsyncSingleton<AsanaOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IAsanaOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("Asana:ApiKey");
-            string authHeaderName = configuration["Asana:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["Asana:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("Asana:ApiKey");
+            string authHeaderName = config["Asana:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["Asana:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(authHeaderName, authHeaderValue), httpClient: httpClient);
