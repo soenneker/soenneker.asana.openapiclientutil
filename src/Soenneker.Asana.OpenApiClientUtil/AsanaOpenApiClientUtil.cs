@@ -28,8 +28,8 @@ public sealed class AsanaOpenApiClientUtil : IAsanaOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("Asana:ApiKey");
             string authHeaderName = config["Asana:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["Asana:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Asana:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(authHeaderName, authHeaderValue), httpClient: httpClient);
 
