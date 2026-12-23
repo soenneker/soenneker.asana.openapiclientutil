@@ -45,7 +45,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.71" />
-        <PackageReference Include="Soenneker.Asana.HttpClients" Version="11.0.240" />
+        <PackageReference Include="Soenneker.Asana.HttpClients" Version="11.0.242" />
         <PackageReference Include="Soenneker.Asana.OpenApiClient" Version="11.0.144" />
     </ItemGroup>
 </Project>
